@@ -33,8 +33,8 @@ gt, gd = "ความรู้เรื่องอาหารและอา�
 new = sorted(pages, key=lambda p: p["published"], reverse=True)
 grp = "".join(f"<h2>{t}</h2>{links(ps)}" for t, ps in (("อาหารและสารอาหาร", [p for p in new if p.get("cat") == "food"]), ("ฝุ่นและอากาศในห้อง", [p for p in new if p.get("cat") != "food"])) if ps)
 write("guide", shell(gt, gd, "guide/", f'<article class="art" style="padding-inline:max(5vw,20px)"><h1>{gt}</h1>{grp}</article>', {"@context": "https://schema.org", "@type": "CollectionPage", "name": gt, "url": BASE + "guide/"}, "guide"))
-runpy.run_path(str(ROOT / "_src/home.py"))
+runpy.run_path(str(ROOT / "_src/home.py")); runpy.run_path(str(ROOT / "_src/compare.py"))
 last = max(p["updated"] for p in pages)
-urls = [(q, last) for q in ("", "air/", "check/", "food/", "bodykey/", "protein/", "double-x/", "join/", "guide/")] + [(p["slug"] + "/", p["updated"]) for p in pages]
+urls = [(q, last) for q in ("", "air/", "check/", "food/", "bodykey/", "protein/", "double-x/", "compare/", "join/", "guide/")] + [(p["slug"] + "/", p["updated"]) for p in pages]
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{BASE}{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls) + "</urlset>\n", "utf-8")
 print("สร้างแล้ว", len(pages), "หน้า")
