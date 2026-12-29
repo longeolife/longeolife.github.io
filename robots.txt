@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /me/
+
+Sitemap: https://longeolife.github.io/sitemap.xml
