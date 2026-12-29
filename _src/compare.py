@@ -33,7 +33,7 @@ TIP = {"meal": "ถ้าอยากได้โปรตีนต่อซอ�
  "vitamin": "จำนวนชนิดที่มากกว่าไม่ได้แปลว่าดีกว่า ให้ดูปริมาณต่อวันบนฉลาก และอย่ากินวิตามินรวมหลายยี่ห้อพร้อมกัน ดู<a href='../multivitamin-need/'>ใครจำเป็นต้องกินวิตามินรวม</a>"}
 main = ('<article class="art" style="padding-inline:max(5vw,20px);max-width:1080px"><h1>เทียบโปรตีน อาหารทดแทนมื้อ และวิตามินรวม</h1><p class="d">ดูราคาเมื่อ ' + SEEN + '</p>'
   '<p>ตารางนี้วางตัวเลขจากฉลากและหน้าร้านไว้ข้างกัน ให้คุณเทียบเอง เราไม่ได้ทดสอบสินค้าและไม่ได้จัดอันดับ</p>'
-  '<p class="fine">Longeo ขาย BodyKey, Nutrilite และ Double X และได้ค่าคอมมิชชันจากลิงก์ร้านค้าของยี่ห้ออื่นด้วย</p>'
+  '<p class="fine">Longeo.Lab ขาย BodyKey, Nutrilite และ Double X และได้ค่าคอมมิชชันจากลิงก์ร้านค้าของยี่ห้ออื่นด้วย</p>'
   + "".join(table(g) + f'<p style="margin-top:16px">{TIP[g[0]]}</p></section>' for g in G) +
   '<h2>ก่อนซื้อ</h2><ul><li>ราคาและโปรเปลี่ยนทุกวัน ให้ดูขนาดที่เลือกและวันหมดอายุก่อนจ่าย</li><li>เช็กเลข อย. และสารก่อภูมิแพ้บนฉลากจริง โดยเฉพาะนม ถั่วเหลือง และข้าวสาลี</li><li>ตั้งครรภ์ เป็นโรคไต มีโรคประจำตัว หรือกินยาอยู่ ให้ถามแพทย์หรือเภสัชกรก่อน</li></ul>'
   '<p class="fine">ที่มา: ฉลากและหน้าสินค้าของแอมเวย์ ประกาศสินค้าในร้าน Shopee Mall และหน้าสินค้าของร้านค้าปลีก ตัวเลขอาจต่างกันตามรส</p></article>')
@@ -43,7 +43,7 @@ o = (ROOT / "shop/index.html").read_text("utf-8")
 head, tail = o[:o.index("<h1>")], '</main></body></html>'
 head = head.replace("เครื่องฟอกอากาศใน Shopee", "โปรตีนและวิตามินใน Shopee")
 body = "".join(f'<h2 style="margin-top:44px;color:#0a786c;font-size:17px">{g[1]}</h2><ul style="margin-top:14px">' + "".join(f'<li id="{i}"><h2>{n}</h2><p class="m">{s}</p><p class="p">{note}</p><a href="{SH}{c}" rel="sponsored noopener">ดูราคาวันนี้ใน Shopee</a></li>' for i, n, s, v, c, note in g[4]) + "</ul>" for g in G)
-s = head + f'<h1>ดูราคาในร้าน Shopee</h1><p class="n">Longeo ได้ค่าคอมมิชชันเมื่อคุณซื้อผ่านลิงก์ในหน้านี้</p>{body}<p class="n">ราคาที่เห็นเมื่อ {SEEN} ก่อนจ่ายให้เช็กขนาด วันหมดอายุ เลข อย. และสารก่อภูมิแพ้บนฉลาก ผลิตภัณฑ์เสริมอาหารไม่มีผลในการป้องกันหรือรักษาโรค</p>' + tail
+s = head + f'<h1>ดูราคาในร้าน Shopee</h1><p class="n">Longeo.Lab ได้ค่าคอมมิชชันเมื่อคุณซื้อผ่านลิงก์ในหน้านี้</p>{body}<p class="n">ราคาที่เห็นเมื่อ {SEEN} ก่อนจ่ายให้เช็กขนาด วันหมดอายุ เลข อย. และสารก่อภูมิแพ้บนฉลาก ผลิตภัณฑ์เสริมอาหารไม่มีผลในการป้องกันหรือรักษาโรค</p>' + tail
 assert not re.search("amway|แอมเวย์|nutrilite|bodykey|double x|atmosphere", s, re.I)
 (ROOT / "shop/food").mkdir(exist_ok=True); (ROOT / "shop/food/index.html").write_text(s, "utf-8")
 print("เทียบสินค้า", sum(len(g[4]) for g in G), "ตัว")
