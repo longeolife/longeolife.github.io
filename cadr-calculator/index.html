@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><title>คำนวณขนาดเครื่องฟอกอากาศตามขนาดห้อง | Longeo</title>
+<meta name="description" content="ใส่ความกว้าง ความยาว และความสูงเพดาน แล้วดูว่าห้องคุณควรใช้เครื่องฟอกอากาศที่มี CADR เท่าไหร่ ทั้ง ลบ.ม./ชม. และ cfm"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#071f1d">
+<link rel="canonical" href="https://longeolife.github.io/cadr-calculator/"><meta property="og:type" content="article"><meta property="og:url" content="https://longeolife.github.io/cadr-calculator/"><meta property="og:title" content="คำนวณขนาดเครื่องฟอกอากาศตามขนาดห้อง"><meta property="og:description" content="ใส่ความกว้าง ความยาว และความสูงเพดาน แล้วดูว่าห้องคุณควรใช้เครื่องฟอกอากาศที่มี CADR เท่าไหร่ ทั้ง ลบ.ม./ชม. และ cfm"><meta property="og:image" content="https://longeolife.github.io/s/img/og.jpg">
+<link rel="stylesheet" href="../s/site.css?v=41a34d74"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "คำนวณขนาดเครื่องฟอกอากาศตามขนาดห้อง", "description": "ใส่ความกว้าง ความยาว และความสูงเพดาน แล้วดูว่าห้องคุณควรใช้เครื่องฟอกอากาศที่มี CADR เท่าไหร่ ทั้ง ลบ.ม./ชม. และ cfm", "inLanguage": "th", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "mainEntityOfPage": "https://longeolife.github.io/cadr-calculator/", "author": {"@type": "Organization", "name": "Longeo", "url": "https://longeolife.github.io/"}, "publisher": {"@type": "Organization", "name": "Longeo", "url": "https://longeolife.github.io/"}}</script></head>
+<body><header class="top"><div class="in"><a href="../" aria-label="Longeo หน้าแรก"><img src="../s/img/logo.webp" alt="Longeo" width="100" height="32"></a><nav aria-label="เมนูหลัก"><a href="https://longeolife.github.io/air/">เครื่องฟอก</a><a href="../food/">อาหาร</a><a href="../double-x/">วิตามิน</a><a href="../guide/" aria-current=page>ความรู้</a></nav><a class="btn m" href="../join/" data-t="join-top">สมัครสมาชิก</a></div></header>
+<main><article class="art" style="padding-inline:max(5vw,20px)"><h1>คำนวณขนาดเครื่องฟอกอากาศตามขนาดห้อง</h1><p class="d">อัปเดต 29 ธ.ค. 2569</p>
+<p>ใส่ขนาดห้องเป็นเมตร แล้วเอาเลขที่ได้ไปเทียบกับ CADR บนฉลาก</p>
+<form class="calc" id="calc" onsubmit="return false"><label>กว้าง (เมตร)<input id="w" type="number" inputmode="decimal" min="1" max="30" step="0.1" value="5"></label><label>ยาว (เมตร)<input id="l" type="number" inputmode="decimal" min="1" max="30" step="0.1" value="6"></label><label>เพดานสูง (เมตร)<input id="h" type="number" inputmode="decimal" min="2" max="8" step="0.1" value="2.6"></label><label>วิธีใช้<select id="q"><option value="1">เปิดแรงได้</option><option value="1.25">อยากเปิดเบา โดยเฉพาะตอนนอน</option></select></label><output id="o" aria-live="polite">ห้อง 30 ตร.ม. ควรใช้ CADR อย่างน้อย<br><b>390</b> ลบ.ม./ชม.</output></form>
+<script>(function(){var g=function(i){return document.getElementById(i)},f=function(){var a=["w","l","h"].map(function(i){return g(i).valueAsNumber});if(!a.every(function(x){return x>0&&x<=30})){g("o").textContent="ใส่ขนาดห้องให้ครบก่อน";return}var c=a[0]*a[1]*a[2]*5*g("q").value,m=Math.ceil(c/10-1e-6)*10;g("o").innerHTML="ห้อง "+(a[0]*a[1]).toLocaleString("th-TH",{maximumFractionDigits:1})+" ตร.ม. ควรใช้ CADR อย่างน้อย<br><b>"+m.toLocaleString("th-TH")+"</b> ลบ.ม./ชม. หรือราว "+Math.ceil(c/16.99-1e-6)*10+" cfm"};g("calc").addEventListener("input",f);f()})()</script>
+
+<h2>คิดจากอะไร</h2>
+<p><strong>กว้าง × ยาว × สูง × 5 = CADR ที่ควรมี (ลบ.ม./ชม.)</strong></p>
+<p>เลข 5 คือจำนวนรอบที่อากาศทั้งห้องควรผ่านเครื่องในหนึ่งชั่วโมง ใกล้กับ <a href="https://energystar.gov/products/ask-the-experts/how-choose-room-air-cleaner">คำแนะนำที่ Energy Star อ้างจาก EPA</a> ที่อย่างน้อย 4.8 รอบ ถ้าเลือกเปิดเบา หน้านี้เผื่อเพิ่มให้ 25%</p>
+<h2>ใช้ผลลัพธ์ยังไง</h2>
+<ol>
+<li>หา CADR ค่าควันหรือ PM2.5 บนฉลาก ถ้าไม่แน่ใจ อ่าน <a href="../what-is-cadr/">CADR คืออะไร</a></li>
+<li>เลือกรุ่นที่ได้เท่ากับหรือมากกว่าเลขด้านบน</li>
+<li>ถ้าไม่มีรุ่นเดียวที่ถึง ใช้สองเครื่องแล้วรวม CADR กันได้ ในห้องที่โล่งถึงกัน</li>
+</ol>
+<h2>ห้องที่ต้องคิดต่างออกไป</h2>
+<ul>
+<li><strong>มีประตูกั้น</strong> คำนวณทีละห้อง ไม่ใช่ทั้งยูนิต</li>
+<li><strong>ห้องรูปตัว L</strong> แบ่งเป็นสี่เหลี่ยมสองส่วน คำนวณแยกแล้วบวกกัน</li>
+<li><strong>ห้องเพดานสูงหรือ loft</strong> ใส่ความสูงจริง เพราะปริมาตรอากาศเพิ่มตามความสูง</li>
+<li><strong>ติดถนนใหญ่หรือปิดหน้าต่างไม่สนิท</strong> ฝุ่นเข้าตลอด ให้เผื่อเพิ่มและอุดรอยรั่วก่อน</li>
+</ul>
+<p>ได้ขนาดแล้ว ดูต่อว่า <a href="../where-to-place-air-purifier/">เครื่องฟอกควรวางตรงไหน</a></p>
+<h2>เช็กห้องของคุณฟรี</h2><p>ใส่เขตที่อยู่และขนาดห้อง แล้วดูว่าควรใช้เครื่องแรงเท่าไหร่และวางตรงไหน</p><p><a class="btn" href="../check/" data-t="art-cadr-calculator">เช็กห้องของฉัน</a></p><h2>อ่านต่อ</h2><ul class="more"><li><a href="../air-purifier-30-sqm/">เครื่องฟอกอากาศ ห้อง 30 ตร.ม. ต้องใช้ CADR เท่าไหร่</a></li><li><a href="../what-is-cadr/">CADR คืออะไร ดูตรงไหน และเท่าไหร่ถึงพอ</a></li><li><a href="../where-to-place-air-purifier/">เครื่องฟอกอากาศวางตรงไหนดี ในคอนโดและห้องนอน</a></li></ul></article></main>
+<footer><div class="in"><nav aria-label="ลิงก์ท้ายหน้า"><a href="../check/">เช็กห้องฟรี</a><a href="https://longeolife.github.io/air/">Atmosphere</a><a href="../food/">เช็กโปรตีน</a><a href="../bodykey/">BodyKey</a><a href="../protein/">โปรตีนพืช</a><a href="../double-x/">Double X</a><a href="../guide/">บทความ</a><a href="../join/">วิธีสมัคร</a><a href="../me/">ข้อมูลของฉัน</a><a href="../privacy/">ความเป็นส่วนตัว</a></nav>
+<p>Longeo ดูแลโดยนักธุรกิจแอมเวย์อิสระ ไม่ใช่เว็บทางการของแอมเวย์ เราได้รายได้เมื่อคุณซื้อสินค้าผ่านการสมัครจากเว็บนี้ เนื้อหาเขียนโดยใช้ AI ช่วย เป็นความรู้ทั่วไป ไม่ใช่คำแนะนำทางการแพทย์</p>
+<p>ผลิตภัณฑ์เสริมอาหารไม่มีผลในการป้องกันหรือรักษาโรค อ่านคำเตือนในฉลากก่อนบริโภค ควรกินอาหารหลากหลายครบ 5 หมู่ ในสัดส่วนที่เหมาะสมเป็นประจำ</p></div></footer>
+<script type="module">document.addEventListener('click',e=>{const a=e.target.closest('[data-t]');if(!a)return;try{if(localStorage.getItem('lg-in')=='1')import('/acct.js').then(q=>q.track('click',a.dataset.t)).catch(()=>{})}catch{}});</script></body></html>
