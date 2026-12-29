@@ -22,7 +22,7 @@ function start(){
   }
   const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o},pg=gl.createProgram();
   gl.attachShader(pg,sh(gl.VERTEX_SHADER,`attribute vec3 a0,a1,a2,a3,a4,ac;attribute vec3 as;uniform float s,t,dpr,asp,zoom;uniform vec2 off;uniform mat3 m;varying vec4 v;
-float st(float k){float d=as.x*.42;return smoothstep(d,d+.58,clamp(s-k,0.,1.));}
+float st(float k){float d=as.x*.3;return smoothstep(d,d+.7,clamp(s-k,0.,1.));}
 void main(){float w1=st(0.),w2=st(1.),w3=st(2.),w4=st(3.),w5=st(4.);vec3 p=mix(mix(mix(mix(mix(a0,a1,w1),a2,w2),a3,w3),a4,w4),a0,w5);
 float mv=0.;mv+=w1*(1.-w1);mv+=w2*(1.-w2);mv+=w3*(1.-w3);mv+=w4*(1.-w4);mv+=w5*(1.-w5);
 float h=as.x*61.;vec3 n=vec3(sin(p.y*2.3+h+t*.5),sin(p.z*2.1+h*1.7+t*.43),cos(p.x*1.9+h*.7+t*.37));float room=w1*(1.-w2);p+=n*(mv*.95+room*.075*as.z+.004);
@@ -36,18 +36,18 @@ gl_PointSize=clamp(as.y*z*dpr*1.7,1.2,11.);float f=clamp(.7+p.z*.4,.22,1.);vec3 
   box.classList.add('on');
   // มุมกล้องแต่ละฉาก: เอียงหน้า หันข้าง หมุนตามเวลา
   const TX=[-.35,.22,0,.16,-.98,-.35],TY=[.35,.5,0,-.62,0,.35],SZ=[.09,0,0,0,.035,.09],SY=[0,.12,0,0,0,0],L=(A,s)=>{const i=Math.min(4,Math.floor(s)),f=s-i,e=f*f*(3-2*f);return A[i]+(A[i+1]-A[i])*e};
-  let W,H,D,want=0,cur=0,on=true,mx=0,my=0,az=0,ay=0,last=0,wide;
-  const size=()=>{D=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*D;cv.height=H*D;gl.viewport(0,0,cv.width,cv.height);wide=W>=900;read()};
-  const read=()=>{const r=box.getBoundingClientRect();want=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)))*5};
-  const show=()=>caps.forEach((c,i)=>{const d=cur-i,o=Math.max(0,1-Math.pow(Math.abs(d)/.42,4));c.style.opacity=o;c.style.transform=`translate3d(0,${-d*(wide?90:46)}px,0)`;c.inert=o<.3;c.style.visibility=o?'visible':'hidden'});
+  let zm=.6,oy=0,W,H,D,want=0,cur=0,on=true,mx=0,my=0,az=0,ay=0,last=0,wide;
+  const size=()=>{D=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*D;cv.height=H*D;gl.viewport(0,0,cv.width,cv.height);wide=W>=900;const vh=innerHeight,A=vh-68-84-Math.max(...caps.map(c=>c.offsetHeight));zm=wide?.63:Math.max(.36,Math.min(.68,A/(W*1.26)));oy=wide?-.03:1-2*(72+Math.max(A,W*zm*1.1)/2)/H;read()};
+  const read=()=>{const r=box.getBoundingClientRect();want=Math.max(0,Math.min(1,-r.top/(r.height-H)))*5};
+  const show=()=>caps.forEach((c,i)=>{const d=cur-i,o=Math.max(0,Math.min(1,1.25-Math.pow(Math.abs(d)/.46,2)*1.25));c.style.opacity=o;c.style.transform=`translate3d(0,${-d*(wide?150:56)}px,0)`;c.inert=o<.3;c.style.visibility=o?'visible':'hidden'});
   const frame=n=>{if(!on)return;const dt=Math.min(.05,(n-last)/1000||0);last=n;
-    const snap=Math.round(want),near=want-snap,hold=snap+Math.sign(near)*Math.max(0,Math.abs(near)-.2)/.3*.5;cur+=(want-cur)*Math.min(1,dt*7);const c0=Math.round(cur),nn=cur-c0,s=c0+Math.sign(nn)*Math.max(0,Math.abs(nn)-.2)/.3*.5;
+    cur+=(want-cur)*Math.min(1,dt*16);const c0=Math.round(cur),nn=(cur-c0)*2,s=c0+Math.sign(nn)*(.35*Math.abs(nn)+.65*nn*nn)*.5;
     az+=L(SZ,s)*dt;ay+=L(SY,s)*dt;const x=L(TX,s)+my*.12,y=L(TY,s)+ay*L([0,1,0,0,0,0],s)+mx*.16,z=az*L([1,0,0,0,1,1],s),cx=Math.cos(x),sx=Math.sin(x),cy=Math.cos(y),sy=Math.sin(y),cz=Math.cos(z),sz=Math.sin(z);
     // R = Rx*Ry*Rz แบบเรียงคอลัมน์
     gl.uniformMatrix3fv(u.m,false,[cy*cz,sx*sy*cz+cx*sz,-cx*sy*cz+sx*sz,-cy*sz,-sx*sy*sz+cx*cz,cx*sy*sz+sx*cz,sy,-sx*cy,cx*cy]);
-    gl.uniform1f(u.s,s);gl.uniform1f(u.t,n/1000);gl.uniform1f(u.dpr,D);gl.uniform1f(u.asp,W/H);gl.uniform1f(u.zoom,wide?.63:.68);gl.uniform2f(u.off,wide?.46:0,wide?-.03:.3);
+    gl.uniform1f(u.s,s);gl.uniform1f(u.t,n/1000);gl.uniform1f(u.dpr,D);gl.uniform1f(u.asp,W/H);gl.uniform1f(u.zoom,zm);gl.uniform2f(u.off,wide?.46:0,oy);
     gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.POINTS,0,N);show();requestAnimationFrame(frame)};
-  addEventListener('scroll',read,{passive:true});addEventListener('resize',size);if(matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{mx+=((e.clientX/innerWidth*2-1)-mx)*.2;my+=((e.clientY/innerHeight*2-1)-my)*.2},{passive:true});
+  addEventListener('scroll',read,{passive:true});let lw=innerWidth,lh=innerHeight;addEventListener('resize',()=>{if(innerWidth!=lw||Math.abs(innerHeight-lh)>180){lw=innerWidth;lh=innerHeight;size()}});if(matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{mx+=((e.clientX/innerWidth*2-1)-mx)*.2;my+=((e.clientY/innerHeight*2-1)-my)*.2},{passive:true});
   new IntersectionObserver(([e])=>{const was=on;on=e.isIntersecting;if(on&&!was){last=performance.now();requestAnimationFrame(frame)}}).observe(box);
   cv.addEventListener('webglcontextlost',()=>{on=false;box.classList.remove('on');caps.forEach(c=>{c.removeAttribute('style');c.inert=false})});
   size();cur=want;requestAnimationFrame(frame);
