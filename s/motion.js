@@ -2,7 +2,7 @@
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,$=s=>[...document.querySelectorAll(s)];
 if(!calm){
   document.documentElement.classList.add('mo');
-  const el=$('main h2,.trio li,.arts a,.j3 li,.facts>div,.why dl div,.film,.steps li,.more li,.warn,[data-p]').map(n=>({n,a:n.closest('.spec')?null:.98,b:.74})).filter(x=>x.a),
+  const el=$('h2:not(.lab h2),.trio li,.arts a,.j3 li,.facts>div,.why dl div,.film,.steps li,.more li,.warn,[data-p]').map(n=>({n,a:n.closest('.spec')?null:.98,b:.74})).filter(x=>x.a),
     spec=$('.spec').map(n=>({n,f:[...n.querySelectorAll('.f')],k:n.querySelectorAll('.f').length}));
   let tick=0;const see=new Set(),io=new IntersectionObserver(E=>{E.forEach(e=>e.isIntersecting?see.add(e.target):see.delete(e.target));go()},{rootMargin:'25% 0px 5% 0px'}),map=new Map(el.map(x=>[x.n,x]));el.forEach(x=>io.observe(x.n));
   const draw=()=>{tick=0;const H=innerHeight,end=scrollY+H>document.documentElement.scrollHeight-4,R=[...see].map(n=>[n,n.getBoundingClientRect().top/H]);
