@@ -9,6 +9,7 @@ pages = []
 for f in sorted((ROOT / "_src").glob("*.md")):
     head, body = f.read_text("utf-8").split("\n---\n", 1)
     m = dict(l.split(": ", 1) for l in head.strip().splitlines())
+    m = {k: re.sub(r"Longeo(?!\.Lab|Lab)", "Longeo.Lab", v) for k, v in m.items()}; body = re.sub(r"Longeo(?!\.Lab|Lab)", "Longeo.Lab", body)   # ชื่อแบรนด์เดียวกันทั้งเว็บ
     m["slug"], m["body"] = f.stem, body
     for k in ("title", "desc", "published", "updated", "related"):
         if k not in m: sys.exit(f"{f.name}: ขาด {k}")
