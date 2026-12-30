@@ -30,4 +30,4 @@ L.forEach((l,i)=>l.querySelector('button').onclick=()=>{stop();go(cur==i&&l.clas
 $('paid').onclick=()=>{paid=true;try{localStorage.setItem('lg-paid','1')}catch{}stop();shop();go(5)};
 $('play').onclick=()=>{if(tm)return stop();go(0);$('play').textContent='หยุด';tm=setInterval(()=>{if(cur>=6)return stop();go(cur+1)},3400)};
 const q=new URLSearchParams(location.search).get('p');if(PR[q]){p=q;document.querySelector(`[value="${q}"]`).checked=true}
-document.querySelectorAll('[name=p]').forEach(r=>r.onchange=()=>{p=r.value;shop();go(cur)});shop();go(paid?5:0);</script></body></html>
+document.querySelectorAll('[name=p]').forEach(r=>r.onchange=()=>{p=r.value;shop();go(cur)});shop();go(paid?5:0);</script><script src="/s/n.js" defer></script></body></html>
