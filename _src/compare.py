@@ -42,7 +42,8 @@ write("compare", shell("เทียบโปรตีนผง อาหาร�
 o = (ROOT / "shop/index.html").read_text("utf-8")
 head, tail = o[:o.index("<h1>")], '</main></body></html>'
 head = head.replace("เครื่องฟอกอากาศใน Shopee", "โปรตีนและวิตามินใน Shopee")
-body = "".join(f'<h2 style="margin-top:44px;color:#0a786c;font-size:17px">{g[1]}</h2><ul style="margin-top:14px">' + "".join(f'<li id="{i}"><h2>{n}</h2><p class="m">{s}</p><p class="p">{note}</p><a href="{SH}{c}" rel="sponsored noopener">ดูราคาวันนี้ใน Shopee</a></li>' for i, n, s, v, c, note in g[4]) + "</ul>" for g in G)
+pic = lambda i, n: f'<img class="pi" src="../../s/img/shop/{i}.webp" alt="{n}" width="320" height="320" loading="lazy">' if (ROOT / f"s/img/shop/{i}.webp").exists() else ""   # รูปจาก Shopee เท่านั้น เจ้าของยืนยันสิทธิ์เมื่อ 30 ธ.ค. 2569
+body = "".join(f'<h2 style="margin-top:44px;color:#0a786c;font-size:17px">{g[1]}</h2><ul style="margin-top:14px">' + "".join(f'<li id="{i}">{pic(i, n)}<h2>{n}</h2><p class="m">{s}</p><p class="p">{note}</p><a href="{SH}{c}" rel="sponsored noopener">ดูราคาวันนี้ใน Shopee</a></li>' for i, n, s, v, c, note in g[4]) + "</ul>" for g in G)
 s = head + f'<h1>ดูราคาในร้าน Shopee</h1><p class="n">Longeo.Lab ได้ค่าคอมมิชชันเมื่อคุณซื้อผ่านลิงก์ในหน้านี้</p>{body}<p class="n">ราคาที่เห็นเมื่อ {SEEN} ก่อนจ่ายให้เช็กขนาด วันหมดอายุ เลข อย. และสารก่อภูมิแพ้บนฉลาก ผลิตภัณฑ์เสริมอาหารไม่มีผลในการป้องกันหรือรักษาโรค</p>' + tail
 assert not re.search("amway|แอมเวย์|nutrilite|bodykey|double x|atmosphere", s, re.I)
 (ROOT / "shop/food").mkdir(exist_ok=True); (ROOT / "shop/food/index.html").write_text(s, "utf-8")
