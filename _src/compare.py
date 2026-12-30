@@ -40,7 +40,7 @@ main = ('<article class="art" style="padding-inline:max(5vw,20px);max-width:1080
 write("compare", shell("เทียบโปรตีนผง อาหารทดแทนมื้อ และวิตามินรวม", "เทียบโปรตีน พลังงาน ใยอาหาร จำนวนวิตามิน และราคาของ BodyKey, Nutrilite, Plantae, MATELL, BAAM, Dr.PONG, Suntory, Swisse และ Blackmores", "compare/", main, {"@context": "https://schema.org", "@type": "WebPage", "name": "เทียบโปรตีน อาหารทดแทนมื้อ และวิตามินรวม", "url": BASE + "compare/", "publisher": ORG}, "food"))
 # ---- หน้าลิงก์ Shopee แยก ใช้หน้าตาเดียวกับ shop/index.html
 o = (ROOT / "shop/index.html").read_text("utf-8")
-head, tail = o[:o.index("<h1>")], '</main></body></html>'
+head, tail = o[:o.index("<h1>")], '</main><script src="/s/n.js" defer></script></body></html>'
 head = head.replace("เครื่องฟอกอากาศใน Shopee", "โปรตีนและวิตามินใน Shopee")
 pic = lambda i, n: f'<img class="pi" src="../../s/img/shop/{i}.webp" alt="{n}" width="320" height="320" loading="lazy">' if (ROOT / f"s/img/shop/{i}.webp").exists() else ""   # รูปจาก Shopee เท่านั้น เจ้าของยืนยันสิทธิ์เมื่อ 30 ธ.ค. 2569
 body = "".join(f'<h2 style="margin-top:44px;color:#0a786c;font-size:17px">{g[1]}</h2><ul style="margin-top:14px">' + "".join(f'<li id="{i}">{pic(i, n)}<h2>{n}</h2><p class="m">{s}</p><p class="p">{note}</p><a href="{SH}{c}" rel="sponsored noopener">ดูราคาวันนี้ใน Shopee</a></li>' for i, n, s, v, c, note in g[4]) + "</ul>" for g in G)

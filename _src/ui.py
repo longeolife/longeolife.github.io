@@ -21,7 +21,7 @@ def shell(title, desc, path, main, ld, nav="", js="", kind="website"):
 <footer><div class="in"><nav aria-label="ลิงก์ท้ายหน้า"><a href="{r}check/">เช็กห้องฟรี</a><a href="{AIR}">Atmosphere</a><a href="{r}food/">เช็กโปรตีน</a><a href="{r}bodykey/">BodyKey</a><a href="{r}protein/">โปรตีนพืช</a><a href="{r}double-x/">Double X</a><a href="{r}compare/">เทียบยี่ห้อ</a><a href="{r}guide/">บทความ</a><a href="{r}join/">วิธีสมัคร</a><a href="{r}me/">ข้อมูลของฉัน</a><a href="{r}privacy/">ความเป็นส่วนตัว</a></nav>
 <p>Longeo.Lab ดูแลโดยนักธุรกิจแอมเวย์อิสระ ไม่ใช่เว็บทางการของแอมเวย์ เราได้รายได้เมื่อคุณซื้อสินค้าผ่านการสมัครจากเว็บนี้ เนื้อหาเขียนโดยใช้ AI ช่วย เป็นความรู้ทั่วไป ไม่ใช่คำแนะนำทางการแพทย์</p>
 <p>ผลิตภัณฑ์เสริมอาหารไม่มีผลในการป้องกันหรือรักษาโรค อ่านคำเตือนในฉลากก่อนบริโภค ควรกินอาหารหลากหลายครบ 5 หมู่ ในสัดส่วนที่เหมาะสมเป็นประจำ</p></div></footer>
-<script type="module" src="{r}s/motion.js?v={VER}"></script><script type="module">{TK}{js}</script></body></html>
+<script type="module" src="{r}s/motion.js?v={VER}"></script><script type="module">{TK}{js}</script><script src="/s/n.js" defer></script></body></html>
 """
 def write(path, s):
     d = ROOT / path; d.mkdir(exist_ok=True); (d / "index.html").write_text(s, "utf-8")
